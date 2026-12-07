@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-row">
+    <div>
+      <h1>Launch Radar</h1>
+      <p class="strap">Every protocol that records no token yet, ranked by what its launch would be worth — and what to do about each one.</p>
+    </div>
+    <div class="mast-stats" id="mastStats"></div>
+  </div>
+  <section class="model-strip" id="modelStrip"></section>
+</header>
+
+<main id="boardView">
+  <section class="controls">
+    <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+    <label>Category <select id="catFilter"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chainFilter"><option value="">All chains</option></select></label>
+    <label>Sort by
+      <select id="sortBy">
+        <option value="rank">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="odds">Launch odds</option>
+        <option value="growth">7-day growth</option>
+        <option value="age">Years tokenless</option>
+      </select>
+    </label>
+    <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+    <span class="count" id="rowCount"></span>
+  </section>
+  <table class="board">
+    <thead>
+      <tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Multiple</th>
+        <th class="num">Odds</th><th class="num">Implied value</th><th>Value interval</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="foot">
+    Implied value is this radar's own claim, worked out from the snapshot's figures alone; it is not a
+    prediction that a token will be issued. "Records no token" is DefiLlama's record, not proof that none exists.
+    Protocols whose token already trades were the comparables for the multiples and are never ranked here;
+    wrapped, staked, bridged and versioned products of traded tokens are set aside with them.
+  </p>
+</main>
+
+<main id="detailView" hidden>
+  <p><a href="#/" class="back">&larr; Back to the board</a></p>
+  <div id="detail"></div>
+</main>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
